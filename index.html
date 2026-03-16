@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Troco | METH</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0a0a0a;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Fundo animado com partículas */
+#particles-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.container {
+    position: relative;
+    width: 90%;
+    max-width: 440px;
+    background: rgba(20, 20, 30, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 35px 30px;
+    border-radius: 30px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    color: #fff;
+    text-align: center;
+    z-index: 2;
+    animation: float 6s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 30px 60px -12px rgba(0, 255, 255, 0.2);
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.meth-bg {
+    position: absolute;
+    font-size: 120px;
+    color: rgba(255, 255, 255, 0.03);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    font-weight: 800;
+    letter-spacing: 10px;
+    white-space: nowrap;
+    animation: methPulse 4s ease-in-out infinite;
+}
+
+@keyframes methPulse {
+    0%, 100% { opacity: 0.03; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.06; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+h2 {
+    margin-bottom: 25px;
+    font-weight: 600;
+    font-size: 28px;
+    background: linear-gradient(135deg, #00ffcc, #00ccff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+}
+
+.input-group {
+    position: relative;
+    margin: 20px 0;
+}
+
+.input-group i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #00ffcc;
+    font-size: 18px;
+    opacity: 0.7;
+}
+
+input {
+    width: 100%;
+    padding: 16px 20px 16px 45px;
+    margin: 8px 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+input:focus {
+    outline: none;
+    border-color: #00ffcc;
+    box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+button {
+    background: linear-gradient(135deg, #00ffcc, #00ccff);
+    border: none;
+    padding: 16px 30px;
+    border-radius: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #0a0a0a;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin: 15px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 30px rgba(0, 255, 204, 0.4);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.result {
+    margin-top: 25px;
+    font-size: 24px;
+    font-weight: 700;
+    padding: 15px;
+    background: rgba(0, 255, 204, 0.1);
+    border-radius: 15px;
+    border: 1px solid rgba(0, 255, 204, 0.2);
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 204, 0.2); }
+    50% { box-shadow: 0 0 30px rgba(0, 255, 204, 0.4); }
+}
+
+.sugestao {
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.8;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: left;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.sugestao b {
+    color: #00ffcc;
+    display: block;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.sugestao::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sugestao::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.sugestao::-webkit-scrollbar-thumb {
+    background: #00ffcc;
+    border-radius: 10px;
+}
+
+/* Animações para os resultados */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.result, .sugestao {
+    animation: slideIn 0.5s ease-out;
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+    .container {
+        padding: 25px 20px;
+    }
+    
+    h2 {
+        font-size: 24px;
+    }
+    
+    .meth-bg {
+        font-size: 80px;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<div class="container">
+
+<div class="meth-bg">『METH』</div>
+
+<h2>💸 CALCULADORA DE TROCO</h2>
+
+<div class="input-group">
+    <i>💰</i>
+    <input type="number" id="preco" placeholder="Preço do produto" step="0.01">
+</div>
+
+<div class="input-group">
+    <i>💵</i>
+    <input type="number" id="pago" placeholder="Valor pago" step="0.01">
+</div>
+
+<button onclick="calcular()">
+    <span>Calcular Troco</span>
+</button>
+
+<div class="result" id="troco">R$ 0,00</div>
+
+<div class="sugestao" id="notas">
+    <b>Sugestão de troco:</b>
+    <span style="color: rgba(255,255,255,0.5);">Aguardando cálculo...</span>
+</div>
+
+</div>
+
+<script>
+// Configuração das partículas
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+class Particle {
+    constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.5;
+        this.speedY = (Math.random() - 0.5) * 0.5;
+        this.color = `rgba(0, 255, 204, ${Math.random() * 0.3})`;
+    }
+
+    update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if (this.x > canvas.width) this.x = 0;
+        if (this.x < 0) this.x = canvas.width;
+        if (this.y > canvas.height) this.y = 0;
+        if (this.y < 0) this.y = canvas.height;
+    }
+
+    draw() {
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+function initParticles() {
+    particles = [];
+    for (let i = 0; i < 100; i++) {
+        particles.push(new Particle());
+    }
+}
+
+function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    // Gradiente de fundo
+    const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    gradient.addColorStop(0, '#0a0a0a');
+    gradient.addColorStop(1, '#1a1a2e');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    particles.forEach(particle => {
+        particle.update();
+        particle.draw();
+    });
+    
+    requestAnimationFrame(animateParticles);
+}
+
+window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    initParticles();
+});
+
+initParticles();
+animateParticles();
+
+function calcular() {
+    let preco = parseFloat(document.getElementById("preco").value);
+    let pago = parseFloat(document.getElementById("pago").value);
+    
+    if(isNaN(preco) || isNaN(pago)) {
+        document.getElementById("troco").innerHTML = "⚠️ Digite os valores!";
+        document.getElementById("notas").innerHTML = "<b>Sugestão de troco:</b><br><span style='color: rgba(255,255,255,0.5);'>Aguardando cálculo...</span>";
+        return;
+    }
+    
+    let troco = pago - preco;
+    
+    if(troco < 0) {
+        document.getElementById("troco").innerHTML = "⚠️ Valor insuficiente!";
+        document.getElementById("notas").innerHTML = "<b>Sugestão de troco:</b><br><span style='color: rgba(255,255,255,0.5);'>Saldo negativo</span>";
+        return;
+    }
+    
+    // Formatação do valor do troco
+    document.getElementById("troco").innerHTML = "R$ " + troco.toFixed(2).replace('.', ',');
+    
+    let notas = [100, 50, 20, 10, 5, 2, 1, 0.50, 0.25, 0.10, 0.05, 0.01];
+    let restante = troco;
+    
+    let resultado = "";
+    let totalNotas = 0;
+    
+    for(let i = 0; i < notas.length; i++) {
+        let qtd = Math.floor(restante / notas[i]);
+        
+        if(qtd > 0) {
+            let tipo = notas[i] >= 1 ? "nota" : "moeda";
+            resultado += `<span style="display: block; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <span style="color: #00ffcc; font-weight: 600;">${qtd}x</span> 
+                <span style="color: #fff;">R$ ${notas[i].toFixed(2).replace('.', ',')}</span>
+                <span style="color: rgba(255,255,255,0.4); float: right;">${tipo}</span>
+            </span>`;
+            restante = (restante % notas[i]).toFixed(2);
+            totalNotas += qtd;
+        }
+    }
+    
+    if(totalNotas === 0) {
+        resultado = "<span style='color: rgba(255,255,255,0.5);'>Troco exato (sem notas/moedas)</span>";
+    }
+    
+    document.getElementById("notas").innerHTML = "<b>💰 Sugestão de troco:</b><br>" + resultado + 
+        `<div style="margin-top: 15px; padding-top: 10px; border-top: 2px solid rgba(0,255,204,0.3); text-align: right; color: #00ffcc;">
+            Total: ${totalNotas} ${totalNotas === 1 ? 'item' : 'itens'}
+        </div>`;
+    
+    // Efeito de confete sutil para trocos positivos
+    if(troco > 0) {
+        createConfetti();
+    }
+}
+
+// Função para criar um efeito de confete sutil
+function createConfetti() {
+    for(let i = 0; i < 10; i++) {
+        setTimeout(() => {
+            const colors = ['#00ffcc', '#00ccff', '#ff00cc', '#ffcc00'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            for(let j = 0; j < 3; j++) {
+                particles.push({
+                    x: canvas.width / 2 + (Math.random() - 0.5) * 200,
+                    y: canvas.height / 2,
+                    size: Math.random() * 3 + 1,
+                    speedX: (Math.random() - 0.5) * 2,
+                    speedY: (Math.random() - 0.5) * 2 - 1,
+                    color: color.replace(')', `, ${Math.random() * 0.5})`).replace('rgb', 'rgba')
+                });
+            }
+        }, i * 100);
+    }
+    
+    // Remover partículas extras após 2 segundos
+    setTimeout(() => {
+        particles = particles.slice(0, 100);
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
